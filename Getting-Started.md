@@ -43,7 +43,7 @@ jruby jading/examples/wordcount.rb jading/README.md local
 cat output/wordcount | sort -n | less
 ```
 
-# Running Jobs Remotely on a Hadoop Cluster
+## Running Jobs Remotely on a Hadoop Cluster
 
 Prerequisites:
 * Hadoop installed and configured to point to the desired cluster
