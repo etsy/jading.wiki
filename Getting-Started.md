@@ -1,10 +1,9 @@
-## Prerequisites
+# Bootstrapping Local Development with Jading
 
+Prerequisites:
 * Java
 * Ant
 * JRuby
-
-## Running Locally
 
 You do not need to install cascading.jruby to use Jading.  However, it is helpful to have the gem installed for testing in local mode.
 
@@ -44,11 +43,22 @@ jruby jading/examples/word_count.rb jading/README.md local
 cat output/wordcount | sort -n | less
 ```
 
-# Running Remotely
+# Running Jobs Remotely on a Hadoop Cluster
+
+Prerequisites:
+* Hadoop installed and configured to point to the desired cluster
 
 At this point, we've bootstrapped being able to run jobs in local mode using Jading.  Additionally, we've inadvertently created our first jade.jar in our working directory.  You can see that it is composed of Cascading and Hadoop dependencies, the cascading.jruby gem, and our example word_count.rb script:
 
     jar tf jade.jar | sort | less
+
+To run our example job on a cluster, we'll need to prepare some input data, use the provided jading script to invoke hadoop jar, and then check the results.
+
+```
+hadoop fs -put jading/README.md /user/mwalker/
+jading word_count.rb /user/mwalker/README.md
+hadoop fs -cat /user/mwalker/output/wordcount/* | sort -n | less
+```
 
 # Resources
 
