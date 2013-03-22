@@ -20,7 +20,7 @@ export PATH=$PATH:<working directory>/jading
 At this point, Jading is ready for use, but if you want to run a job in local mode, we still lack some dependencies (Cascading and Hadoop).  If you attempt to run a local job, you'll see this exception, which indicates that required Cascading dependencies are not on the classpath:
 
 ```
-jruby jading/examples/word_count.rb jading/README.md local
+jruby jading/examples/wordcount.rb jading/README.md local
 NameError: cannot load Java class cascading.flow.planner.Scope
          for_name at org/jruby/javasupport/JavaClass.java:1204
   get_proxy_class at org/jruby/javasupport/JavaUtilities.java:34
@@ -37,9 +37,9 @@ NameError: cannot load Java class cascading.flow.planner.Scope
 To resolve this issue, let's just use Jading's own dependency resolution capability:
 
 ```
-jade jading/examples/word_count.rb
+jade jading/examples/wordcount.rb
 export CASCADING_HOME=/tmp/jading/build/lib
-jruby jading/examples/word_count.rb jading/README.md local
+jruby jading/examples/wordcount.rb jading/README.md local
 cat output/wordcount | sort -n | less
 ```
 
@@ -52,11 +52,11 @@ At this point, we've bootstrapped being able to run jobs in local mode using Jad
 
     jar tf jade.jar | sort | less
 
-To run our example job on a cluster, we'll need to prepare some input data, use the provided jading script to invoke hadoop jar, and then check the results.
+To run our example job on a cluster, we'll need to prepare some input data, use the provided jading script to invoke hadoop jar, and then check the results.  In the below, substitute your own user directory for /user/mwalker.
 
 ```
 hadoop fs -put jading/README.md /user/mwalker/
-jading word_count.rb /user/mwalker/README.md
+jading wordcount.rb /user/mwalker/README.md
 hadoop fs -cat /user/mwalker/output/wordcount/* | sort -n | less
 ```
 
