@@ -48,15 +48,15 @@ cat output/wordcount | sort -n | less
 Prerequisites:
 * Hadoop installed and configured to point to the desired cluster
 
-At this point, we've bootstrapped being able to run jobs in local mode using Jading.  Additionally, we've inadvertently created our first jade.jar in our working directory.  You can see that it is composed of Cascading and Hadoop dependencies, the cascading.jruby gem, and our example word_count.rb script:
+At this point, we've bootstrapped being able to run jobs in local mode using Jading.  Additionally, we've inadvertently created our first jade.jar in our working directory.  You can see that it is composed of Cascading and Hadoop dependencies, the cascading.jruby gem, and our example wordcount.rb script:
 
     jar tf jade.jar | sort | less
 
-To run our example job on a cluster, we'll need to prepare some input data, use the provided jading script to invoke hadoop jar, and then check the results.  In the below, substitute your own user directory for /user/mwalker.
+To run our example job on a cluster, we'll need to prepare some input data, use the execution mode of the jade script to invoke hadoop jar, and then check the results.  In the below, substitute your own user directory for /user/mwalker.
 
 ```
 hadoop fs -put jading/README.md /user/mwalker/
-jading wordcount.rb /user/mwalker/README.md
+jade -e wordcount.rb /user/mwalker/README.md
 hadoop fs -cat /user/mwalker/output/wordcount/* | sort -n | less
 ```
 
