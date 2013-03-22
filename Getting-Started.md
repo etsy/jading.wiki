@@ -9,12 +9,12 @@ You do not need to install cascading.jruby to use Jading.  However, it is helpfu
 
     jruby -S gem install cascading.jruby
 
-Once you have cascading.jruby, make a working directory for yourself and do the following:
+Once you have cascading.jruby, make a working directory for yourself (which we've named "vanilla", here) and do the following:
 
 ```
-cd <working directory>
+mkdir vanilla && cd vanilla
 git clone git@github.com:etsy/jading.git
-export PATH=$PATH:<working directory>/jading
+export PATH=$PATH:vanilla/jading
 ```
 
 At this point, Jading is ready for use, but if you want to run a job in local mode, we still lack some dependencies (Cascading and Hadoop).  If you attempt to run a local job, you'll see this exception, which indicates that required Cascading dependencies are not on the classpath:
