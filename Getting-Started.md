@@ -1,4 +1,4 @@
-# Bootstrapping Local Development with Jading
+## Bootstrapping Local Development with Jading
 
 Prerequisites:
 * Java
