@@ -1,3 +1,3 @@
 Jading is the build tool for [cascading.jruby](https://github.com/etsy/cascading.jruby).  It isn't required for running cascading.jruby scripts in Cascading local mode on your local machine.  But if you want to run a job on a remote Hadoop cluster, you'll need it to package the jar you submit to Hadoop.
 
-If you're new to Jading, see [Getting Started](https://github.com/etsy/cascading.jruby/wiki/Getting-Started).
+If you're new to Jading, see [Getting Started](https://github.com/etsy/jading/wiki/Getting-Started).
