@@ -38,7 +38,6 @@ To resolve this issue, let's just use Jading's own dependency resolution capabil
 
 ```
 jade jading/examples/wordcount.rb
-export CASCADING_HOME=/tmp/jading/build/lib
 export CLASSPATH="$CLASSPATH:/tmp/jading/build/lib/*"
 jruby jading/examples/wordcount.rb jading/README.md local
 cat output/wordcount | sort -n | less
