@@ -14,7 +14,7 @@ Once you have cascading.jruby, make a working directory for yourself (which we'v
 ```
 mkdir vanilla && cd vanilla
 git clone git@github.com:etsy/jading.git
-export PATH=$PATH:vanilla/jading
+export PATH=$PATH:jading
 ```
 
 At this point, Jading is ready for use, but if you want to run a job in local mode, we still lack some dependencies (Cascading and Hadoop).  If you attempt to run a local job, you'll see this exception, which indicates that required Cascading dependencies are not on the classpath:
