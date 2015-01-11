@@ -63,6 +63,6 @@ hadoop fs -cat /user/mwalker/output/wordcount/* | sort -n | less
 # Resources
 
 * [cascading.jruby RDoc](http://www.rubydoc.info/gems/cascading.jruby/1.0.0/frames)
-* [cascading.jruby](https://github.com/mwalker/cascading.jruby)
+* [cascading.jruby](https://github.com/mrwalker/cascading.jruby)
 * [Cascading API](http://docs.cascading.org/cascading/2.0/javadoc/)
 * [Cascading User's Guide](http://docs.cascading.org/cascading/2.0/userguide/html/)
